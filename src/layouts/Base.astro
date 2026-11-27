@@ -2,6 +2,7 @@
 import { url } from '../lib/url';
 import '../styles/global.css';
 import environment from '../marbles/environment.json';
+import { themeFor } from '../lib/theme.js';
 
 interface Props {
   title?: string;
@@ -31,7 +32,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 ---
 
 <!doctype html>
-<html lang="en" style={`--bg: ${environment.background}`}>
+<html lang="en" data-theme={themeFor(environment.background)} style={`--bg: ${environment.background}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

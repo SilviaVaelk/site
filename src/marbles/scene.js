@@ -12,6 +12,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import DEFAULT_ENV from './environment.json';
+import { themeFor } from '../lib/theme.js';
 
 export const MATERIAL_DEFAULTS = {
   transmission: 0.9,
@@ -497,6 +498,7 @@ export function createMarbleScene({ canvas, items, assetBase, onHover = () => {}
       m.sphere.material.normalScale.setScalar(env.normalStrength);
     }
     document.documentElement.style.setProperty('--bg', env.background);
+    document.documentElement.dataset.theme = themeFor(env.background);
     resize();
   }
 
