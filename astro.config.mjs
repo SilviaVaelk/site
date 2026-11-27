@@ -1,11 +1,20 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// While the site is previewed at silviavaelk.github.io/site, everything lives
-// under /site. When silviavaelk.com points here, set SITE_BASE to "/" (or
-// change the default below) and SITE_URL to https://www.silviavaelk.com.
 export default defineConfig({
-  site: process.env.SITE_URL ?? 'https://silviavaelk.github.io',
-  base: process.env.SITE_BASE ?? '/site',
+  site: 'https://www.silviavaelk.com',
+  base: '/',
   trailingSlash: 'ignore',
+  // Old Squarespace addresses → new pages, so existing links keep working
+  redirects: {
+    '/digital-painting': '/work/digital-painting',
+    '/experiments': '/work/experiments',
+    '/archives': '/work/archives',
+    '/free-murdja-font': '/work/murdja-typeface',
+    '/nlvaktiisaar': '/work/nolvak-tiisaar',
+    '/beach-break': '/work/beach-break',
+    '/new-page': '/work/the-reflector-lettering',
+    '/you-are-here-now': '/work/you-are-here-now',
+    '/slit-scanner': '/work/slit-scanner',
+  },
 });

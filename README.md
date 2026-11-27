@@ -54,7 +54,7 @@ Pushing to `main` publishes the site automatically (see the Actions tab).
 ## Marble studio
 
 A private page for tweaking the marbles, lighting and physics with sliders, right in the browser:
-**https://silviavaelk.github.io/site/studio** (later: silviavaelk.com/studio).
+**https://www.silviavaelk.com/studio**.
 
 It isn't linked anywhere, is hidden from search engines, and only opens with a GitHub token that can write to this repo.
 
@@ -76,7 +76,7 @@ Needs Node.js (LTS) from nodejs.org.
 
 ```sh
 npm install      # once
-npm run dev      # preview at http://localhost:4321/site
+npm run dev      # preview at http://localhost:4321
 ```
 
 ## Moving images off Squarespace
@@ -89,7 +89,7 @@ npm run pull-media
 
 It downloads every image into `public/media/<slug>/` and updates the project files. Commit and push afterwards.
 
-## Switching to silviavaelk.com
+## Domain
 
-When the domain points here, the site no longer lives under `/site`. In `astro.config.mjs`, change
-`base` to `'/'` and `site` to `'https://www.silviavaelk.com'`, and add a `public/CNAME` file containing `www.silviavaelk.com`.
+The site is served at https://www.silviavaelk.com (set in `astro.config.mjs` and in the repo's Settings → Pages → Custom domain).
+Old Squarespace addresses redirect to their new pages via `redirects` in `astro.config.mjs`.
