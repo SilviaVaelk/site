@@ -3,7 +3,7 @@ title: "Murdja Typeface"
 order: 40
 summary: "A free display typeface with sharp, irregular letterforms inspired by Estonian folklore, Nordic undergrowth and runes."
 tags: ["type design"]
-cover: "https://images.squarespace-cdn.com/content/v1/56713d760e4c110d4893a8ed/1580293336381-296N6BCFSPYEJCBXCMGN/murdja_1.jpg"
+cover: "/media/murdja-typeface/murdja_1.jpg"
 links:
   - label: "Download on DaFont"
     url: "https://www.dafont.com/murdja.font"
@@ -22,11 +22,11 @@ marble:
     clearcoat: 2.0
     clearcoatRoughness: 0.05
 media:
-  - src: "https://images.squarespace-cdn.com/content/v1/56713d760e4c110d4893a8ed/1580293336381-296N6BCFSPYEJCBXCMGN/murdja_1.jpg"
-  - src: "https://images.squarespace-cdn.com/content/v1/56713d760e4c110d4893a8ed/1580482448220-T9FYYD0V6RDYZ2KDMCFR/murdja_alphabet.jpg"
-  - src: "https://images.squarespace-cdn.com/content/v1/56713d760e4c110d4893a8ed/1580562370337-37ZQSSCCUXFXIH3YDHI9/modelsofthemoon.jpg"
-  - src: "https://images.squarespace-cdn.com/content/v1/56713d760e4c110d4893a8ed/1580563540239-FHC5AWA96D9YCGUNIKOV/vinyl.jpg"
-  - src: "https://images.squarespace-cdn.com/content/v1/56713d760e4c110d4893a8ed/1580502529941-1RAVWVDAHIA3CTZC4BSB/murdja_mockup_1.jpg"
+  - src: "/media/murdja-typeface/murdja_1.jpg"
+  - src: "/media/murdja-typeface/murdja_alphabet.jpg"
+  - src: "/media/murdja-typeface/modelsofthemoon.jpg"
+  - src: "/media/murdja-typeface/vinyl.jpg"
+  - src: "/media/murdja-typeface/murdja_mockup_1.jpg"
 ---
 
 Murdja is a display typeface drawing on Estonian folklore and the wilderness. Its sharp, irregular letterforms recall woodland undergrowth, with a nod to runic shapes. It suits projects with a rough, underground feel: zines, gig posters, band merch, theatre and craft branding.
