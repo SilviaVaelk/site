@@ -3,6 +3,7 @@ import { url } from '../lib/url';
 import '../styles/global.css';
 import environment from '../marbles/environment.json';
 import { themeFor } from '../lib/theme.js';
+import siteConfig from '../site.config.json';
 
 interface Props {
   title?: string;
@@ -19,6 +20,9 @@ const {
   bare = false,
   noindex = false,
 } = Astro.props;
+
+// Analytics: set the token in src/site.config.json. Not loaded on the private studio page.
+const analyticsToken = !noindex && import.meta.env.PROD ? siteConfig.analytics.cloudflareToken : '';
 
 const fullTitle = title ? `${title} — Silvia Välk` : 'Silvia Välk';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -54,6 +58,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       rel="stylesheet"
     />
     <slot name="head" />
+    {analyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })} />
+    )}
   </head>
   <body class:list={{ bare }}>
     <header class="site-header">

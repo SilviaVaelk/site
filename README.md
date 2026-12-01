@@ -93,3 +93,9 @@ It downloads every image into `public/media/<slug>/` and updates the project fil
 
 The site is served at https://www.silviavaelk.com (set in `astro.config.mjs` and in the repo's Settings → Pages → Custom domain).
 Old Squarespace addresses redirect to their new pages via `redirects` in `astro.config.mjs`.
+
+## Analytics
+
+Cloudflare Web Analytics (free, no cookies, no consent banner needed). Paste the site token into
+`src/site.config.json` → `analytics.cloudflareToken`. Leave it empty to turn analytics off.
+It isn't loaded on the studio page or when running locally.
