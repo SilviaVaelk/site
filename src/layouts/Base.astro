@@ -59,7 +59,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     />
     <slot name="head" />
     {analyticsToken && (
-      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })} />
+      <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })} />
     )}
   </head>
   <body class:list={{ bare }}>
