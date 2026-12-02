@@ -1,0 +1,251 @@
+---
+// Case-study layout: sticky left nav listing the page's "## " sections,
+// highlighting the one you're reading. Click a title to jump, or just scroll.
+import { url } from '../lib/url';
+
+interface Props {
+  title: string;
+  role?: string;
+  period?: string;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { title, role, period, headings } = Astro.props;
+const sections = headings.filter((h) => h.depth === 2);
+---
+
+<div class="case">
+  <aside class="side">
+    <a class="back muted" href={url('/work')}>← Work</a>
+    <h1>{title}</h1>
+    {(role || period) && (
+      <p class="meta">
+        {role && <span>{role}</span>}
+        {period && <span class="muted">{period}</span>}
+      </p>
+    )}
+    {sections.length > 0 && (
+      <nav class="toc" aria-label="Sections">
+        <ol>
+          {sections.map((h) => (
+            <li><a href={`#${h.slug}`} data-section={h.slug}>{h.text}</a></li>
+          ))}
+        </ol>
+      </nav>
+    )}
+  </aside>
+
+  <div class="content" data-lightbox>
+    <slot />
+  </div>
+</div>
+
+<script>
+  // Highlight the section currently on screen
+  const links = new Map(
+    [...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [a.dataset.section!, a]),
+  );
+  const headings = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  const setActive = (id: string) => {
+    links.forEach((a, key) => a.toggleAttribute('aria-current', key === id));
+    links.get(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); // keeps it visible in the mobile bar
+  };
+  const update = () => {
+    const line = window.innerHeight * 0.3;
+    let current = headings[0];
+    for (const h of headings) if (h.getBoundingClientRect().top <= line) current = h;
+    // at the very bottom, the last section wins
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = headings[headings.length - 1];
+    if (current) setActive(current.id);
+  };
+  if (headings.length) {
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+  .case {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+  .side {
+    position: sticky;
+    top: calc(var(--space) * 3);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .back {
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 12px;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--line);
+  }
+  .toc a {
+    display: block;
+    padding: 6px 0 6px 14px;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .toc a:hover {
+    color: var(--fg);
+  }
+  .toc a[aria-current] {
+    color: var(--fg);
+    border-left-color: var(--fg);
+  }
+
+  /* — Written content (from the markdown file) */
+  .content {
+    max-width: 920px;
+  }
+  .content :global(h2) {
+    font-size: clamp(20px, 2.4vw, 28px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 96px 0 16px;
+    scroll-margin-top: calc(var(--space) * 3);
+  }
+  .content :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .content :global(h3) {
+    font-size: 15px;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin: 40px 0 8px;
+  }
+  .content :global(p),
+  .content :global(ul),
+  .content :global(ol) {
+    max-width: 62ch;
+    margin: 0 0 14px;
+  }
+  .content :global(img),
+  .content :global(video) {
+    width: 100%;
+    border-radius: 8px;
+    margin: 24px 0 8px;
+    cursor: zoom-in;
+  }
+  .content :global(figure) {
+    margin: 24px 0;
+  }
+  .content :global(figure img),
+  .content :global(figure video) {
+    margin: 0;
+  }
+  .content :global(figcaption) {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  /* Side-by-side images: wrap them in <div class="row">…</div> */
+  .content :global(.row) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .content :global(.row img),
+  .content :global(.row video) {
+    margin: 0;
+  }
+  /* Interactive prototypes: <div class="prototype"><iframe src="…"></iframe></div> */
+  .content :global(.prototype) {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    margin: 24px 0 8px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--line);
+  }
+  .content :global(.prototype iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  /* Grey stand-in boxes while drafting */
+  .content :global(.placeholder) {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    margin: 24px 0 8px;
+    border: 1px dashed var(--muted);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+
+  /* — Phones & small tablets: nav becomes a sticky bar of tabs */
+  @media (max-width: 860px) {
+    .case {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .toc + .content,
+    .content {
+      margin-top: 24px;
+    }
+    .side {
+      display: contents; /* lets the nav bar stay stuck while you scroll the whole page */
+    }
+    .back,
+    .side h1,
+    .meta {
+      margin: 0;
+    }
+    .toc {
+      position: sticky;
+      top: 52px;
+      z-index: 5;
+      margin: 0 calc(var(--space) * -1);
+      padding: 8px var(--space);
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc ol {
+      display: flex;
+      gap: 20px;
+      border: 0;
+      white-space: nowrap;
+    }
+    .toc a {
+      padding: 4px 0;
+      border-left: 0;
+      border-bottom: 1px solid transparent;
+    }
+    .toc a[aria-current] {
+      border-bottom-color: var(--fg);
+    }
+    .content :global(h2) {
+      margin-top: 64px;
+      scroll-margin-top: 110px;
+    }
+  }
+</style>

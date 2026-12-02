@@ -17,10 +17,13 @@
   const stage = dialog.querySelector<HTMLElement>('.stage')!;
   const caption = dialog.querySelector<HTMLElement>('.caption')!;
   const count = dialog.querySelector<HTMLElement>('.count')!;
-  const figures = [...document.querySelectorAll<HTMLElement>('[data-lightbox] figure')];
+  // Every image/video inside a [data-lightbox] area, except linked ones and anything marked .no-zoom
+  const figures = [...document.querySelectorAll<HTMLElement>('[data-lightbox] img, [data-lightbox] video')].filter(
+    (el) => !el.closest('a, .no-zoom'),
+  );
   let index = 0;
 
-  const mediaOf = (fig: HTMLElement) => fig.querySelector<HTMLImageElement | HTMLVideoElement>('img, video');
+  const mediaOf = (el: HTMLElement) => el as HTMLImageElement | HTMLVideoElement;
 
   function show(i: number) {
     index = (i + figures.length) % figures.length;
@@ -38,7 +41,7 @@
       el = img;
     }
     stage.replaceChildren(el);
-    caption.textContent = fig.querySelector('figcaption')?.textContent ?? '';
+    caption.textContent = fig.closest('figure')?.querySelector('figcaption')?.textContent ?? (fig as HTMLImageElement).alt ?? '';
     count.textContent = `${index + 1} / ${figures.length}`;
     // Warm up the neighbours so next/back feel instant
     for (const n of [index + 1, index - 1]) {

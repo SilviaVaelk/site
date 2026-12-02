@@ -2,6 +2,10 @@
 title: "Gravity Sketch"
 order: 1
 summary: ""
+# Left-nav layout: each "## " heading below becomes a section
+sections: true
+role: "Lead product designer"
+period: "2023–present"
 marble:
   show: true
   size: 1.39
@@ -18,7 +22,32 @@ marble:
     clearcoatRoughness: 0.53
 ---
 
-Lead product designer  
-2023–present
+## Overview
 
-[Work updated soon]
+I lead product design at Gravity Sketch, a 3D design tool used across VR headsets, desktop and the web.
+*Placeholder: a few sentences on the team, your remit and the problems you own.*
+
+<div class="placeholder">Hero image or short video</div>
+
+## Screen app redesign
+
+*Placeholder: the problem, what changed, and the outcome.*
+
+<div class="placeholder">Interactive prototype</div>
+
+<div class="row">
+  <div class="placeholder">Before</div>
+  <div class="placeholder">After</div>
+</div>
+
+## Brand asset generator
+
+*Placeholder: what the tool does and who uses it.*
+
+<div class="placeholder">Interactive prototype</div>
+
+## Design system
+
+*Placeholder: how the system spans VR and screen apps.*
+
+<div class="placeholder">Component overview</div>
