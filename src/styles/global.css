@@ -62,7 +62,8 @@ video {
 }
 .site-header a {
   pointer-events: auto;
-  letter-spacing: 0.04em;
+  font-size: 12px;
+  letter-spacing: 0.05em;
   text-decoration: none;
   font-weight: 500;
 }
