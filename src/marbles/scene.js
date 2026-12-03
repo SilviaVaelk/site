@@ -80,7 +80,7 @@ export function createMarbleScene({ canvas, items, assetBase, onHover = () => {}
   backdrop.rotation.x = -Math.PI / 2;
   backdrop.position.y = -0.01;
   const title = { text: '', alpha: 0, target: 0, layout: null };
-  const TITLE_FONT = (size) => `800 ${size}px Inter, system-ui, sans-serif`;
+  const TITLE_FONT = (size) => `400 ${size}px 'Special Gothic Expanded One', Inter, system-ui, sans-serif`;
 
   // Largest size at which the (uppercase) name fits, wrapping onto lines
   function layoutTitle(W, H) {
