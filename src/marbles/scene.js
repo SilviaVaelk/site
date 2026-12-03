@@ -498,7 +498,7 @@ export function createMarbleScene({ canvas, items, assetBase, onHover = () => {}
       m.sphere.material.normalScale.setScalar(env.normalStrength);
     }
     document.documentElement.style.setProperty('--bg', env.background);
-    document.documentElement.dataset.theme = themeFor(env.background);
+    document.documentElement.dataset.siteTheme = themeFor(env.background);
     resize();
   }
 

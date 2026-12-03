@@ -36,7 +36,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 ---
 
 <!doctype html>
-<html lang="en" data-theme={themeFor(environment.background)} style={`--bg: ${environment.background}`}>
+<html lang="en" data-site-theme={themeFor(environment.background)} style={`--bg: ${environment.background}`}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -54,7 +54,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap"
       rel="stylesheet"
     />
     <slot name="head" />
