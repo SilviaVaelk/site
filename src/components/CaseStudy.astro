@@ -36,6 +36,7 @@ const sections = headings.filter((h) => h.depth === 2);
 
   <div class="content" data-lightbox>
     <slot />
+    <div class="end-space" aria-hidden="true"></div>
   </div>
 </div>
 
@@ -57,6 +58,40 @@ const sections = headings.filter((h) => h.depth === 2);
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = headings[headings.length - 1];
     if (current) setActive(current.id);
   };
+  // Clicking a section title scrolls there ourselves (instead of relying on the
+  // browser's #link jump), so it also works inside embedded previews
+  links.forEach((a, id) => {
+    a.addEventListener('click', (e) => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+      setActive(id);
+      try {
+        history.replaceState(null, '', `#${id}`);
+      } catch {}
+    });
+  });
+
+  // Add just enough room after the last section that it can scroll up to the top too
+  const endSpace = document.querySelector<HTMLElement>('.end-space');
+  const sizeEndSpace = () => {
+    const last = headings[headings.length - 1];
+    if (!last || !endSpace) return;
+    endSpace.style.height = '0px';
+    const offset = parseFloat(getComputedStyle(last).scrollMarginTop) || 0;
+    const lastTop = last.getBoundingClientRect().top + window.scrollY;
+    const room = document.documentElement.scrollHeight - lastTop;
+    endSpace.style.height = `${Math.max(0, window.innerHeight - offset - room)}px`;
+  };
+  sizeEndSpace();
+  window.addEventListener('load', sizeEndSpace);
+  window.addEventListener('resize', sizeEndSpace);
+  new ResizeObserver(sizeEndSpace).observe(document.querySelector('.content')!);
+
   if (headings.length) {
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
