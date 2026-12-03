@@ -46,9 +46,18 @@ const sections = headings.filter((h) => h.depth === 2);
     [...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [a.dataset.section!, a]),
   );
   const headings = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+  const toc = document.querySelector<HTMLElement>('.toc');
+  let activeId = '';
   const setActive = (id: string) => {
+    if (id === activeId) return;
+    activeId = id;
     links.forEach((a, key) => a.toggleAttribute('aria-current', key === id));
-    links.get(id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); // keeps it visible in the mobile bar
+    // On phones the nav is a sideways bar: slide it so the active tab is in view.
+    // Only the bar itself moves, never the page, so it can't interrupt a page scroll.
+    const a = links.get(id);
+    if (toc && a && toc.scrollWidth > toc.clientWidth) {
+      toc.scrollTo({ left: a.offsetLeft - toc.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
+    }
   };
   const update = () => {
     const line = window.innerHeight * 0.3;
@@ -100,9 +109,6 @@ const sections = headings.filter((h) => h.depth === 2);
 </script>
 
 <style>
-  :global(html) {
-    scroll-behavior: smooth;
-  }
   .case {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
