@@ -48,6 +48,8 @@ const projects = defineCollection({
     summary: z.string().default(''),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
+    // Small lines shown on the home page while the marble is hovered
+    hoverNote: z.array(z.string()).default([]),
     // Case-study layout: left nav built from the page's "## " headings
     sections: z.boolean().default(false),
     role: z.string().optional(),

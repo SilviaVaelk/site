@@ -4,6 +4,8 @@ order: 2
 summary: ""
 # Left-nav layout: each "## " heading below becomes a section
 sections: true
+hoverNote:
+  - "2016–2023 Product designer"
 role: "Product designer"
 period: "2016–2023"
 marble:
