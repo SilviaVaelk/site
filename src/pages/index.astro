@@ -62,7 +62,18 @@ const items = projects
         scene.setTitle(item ? item.title : null);
         const lines: string[] = item?.note ?? [];
         if (lines.length) {
-          note.replaceChildren(...lines.map((l) => Object.assign(document.createElement('span'), { textContent: l })));
+          // "2023–2026 Senior product designer" → years · role, with a small dot between
+          note.replaceChildren(
+            ...lines.map((l) => {
+              const row = document.createElement('span');
+              row.className = 'note-row';
+              const [, years, role] = l.match(/^(\S+)\s+(.*)$/) ?? [, '', l];
+              row.append(Object.assign(document.createElement('span'), { textContent: years }));
+              row.append(Object.assign(document.createElement('i'), { className: 'dot', hidden: !years }));
+              row.append(Object.assign(document.createElement('span'), { textContent: role }));
+              return row;
+            }),
+          );
         }
         note.classList.toggle('show', lines.length > 0);
         announce.textContent = item ? [item.title, ...lines].join('. ') : '';
@@ -93,10 +104,12 @@ const items = projects
     transform: translateX(-50%);
     z-index: 2;
     margin: 0;
-    display: flex;
-    flex-direction: column;
+    /* years | dot | role, so the dots line up in a column */
+    display: grid;
+    grid-template-columns: auto auto auto;
     align-items: center;
-    gap: 2px;
+    column-gap: 10px;
+    row-gap: 2px;
     font-size: 13px;
     line-height: 1.4;
     text-align: center;
@@ -104,6 +117,22 @@ const items = projects
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.15s ease;
+  }
+  .hover-note :global(.note-row) {
+    display: contents;
+  }
+  .hover-note :global(.note-row > span:first-child) {
+    justify-self: end;
+  }
+  .hover-note :global(.note-row > span:last-child) {
+    justify-self: start;
+  }
+  .hover-note :global(.dot) {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
   }
   .hover-note:global(.show) {
     opacity: 1;
