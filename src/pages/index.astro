@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getProjects } from '../lib/projects';
 import { url } from '../lib/url';
 import WorkGrid from '../components/WorkGrid.astro';
+import environment from '../marbles/environment.json';
 
 // Every project with `marble.show: true` becomes a marble.
 const projects = await getProjects();
@@ -23,7 +24,7 @@ const items = projects
   <div class="visually-hidden" aria-live="polite" data-title></div>
   <canvas id="marbles" aria-hidden="true"></canvas>
   <!-- Small extra line under the big name, e.g. role and years -->
-  <p class="hover-note" aria-hidden="true"></p>
+  <p class="hover-note" aria-hidden="true" style={`color: ${environment.titleColor ?? '#ffffff'}`}></p>
 
   <!-- Small screens get the Work grid instead of the marbles (three.js isn't even downloaded) -->
   <section class="mobile-work">
@@ -69,7 +70,7 @@ const items = projects
       onSelect(item) {
         window.location.href = item.href;
       },
-      insets: { top: 72, bottom: 64 },
+      insets: { top: 72, bottom: 80 },
     });
   }
   start();
@@ -93,13 +94,12 @@ const items = projects
     z-index: 2;
     margin: 0;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 4px 24px;
-    font-size: 12px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--fg);
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
