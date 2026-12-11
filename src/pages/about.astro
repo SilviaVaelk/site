@@ -2,29 +2,115 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="About">
-  <div class="about">
-    <h1>About</h1>
-    <p>Digital product designer at Gravity Sketch.</p>
-    <p>Founder of Studio Isak.</p>
-    <p>Visual explorer.</p>
-    <ul>
-      <li><a href="mailto:silvia.vaelk@gmail.com">silvia.vaelk@gmail.com</a></li>
-      <li><a href="https://instagram.com/silviavaelk" target="_blank" rel="noopener">Instagram ↗</a></li>
-    </ul>
-  </div>
+<Base title="About" description="Silvia Välk, lead product designer at Gravity Sketch, on AI, craft and the marbles on this site.">
+  <article class="about">
+    <section>
+      <h2>Hello</h2>
+      <p>My name is Silvia and I work as a lead product designer at Gravity Sketch.</p>
+    </section>
+
+    <section>
+      <h2>AI</h2>
+      <p>
+        I hate this to be the first paragraph here, but have you noticed how similar-looking everything is these
+        days? Starting with absolutely any writing you see on Instagram (“not just A, but B” trope, the poor m dash,
+        etc.), the interior imagery with olive tree pots (why is it always olive tree pots???), birthday party
+        invites..
+      </p>
+      <p>
+        The novelty’s worn off from the vibe-coded products we’re spitting out all of a sudden and I’m just not
+        vibing it anymore. There’s probably some irony here to unpick since my home-page itself is vibe-coded, but
+        more on that later.
+      </p>
+      <p>
+        Anyway, after getting over the initial shock that I’ll soon be replaced by PMs prompting their way to
+        desired results, I figured before that happens I’ll try and find ways how AI can help me be a better
+        designer. Figured it would be more sensible than panicking?
+      </p>
+      <p>
+        It has freed up more time to prototype and fine tune interaction details which I used to only do to this
+        extent when a kind soul (a developer) was willing to spend their time (which is sparse) to test things in
+        tandem (which is a lotttt of back-and-forth) and even then I’d feel bad to waste their time on reworking
+        smaller details (which are sometimes difficult to articulate).
+      </p>
+      <p>
+        We know this effort pays off and gives the product a certain polish and therefore credibility, but it’s
+        often de-prioritised if you were to evaluate it based on effort vs impact alone.
+      </p>
+    </section>
+
+    <section>
+      <h2>Craft</h2>
+      <p>
+        Things are getting indistinguishable. The interactions and UX patterns are very much established at this
+        point (at least on web-based products). Which is great as users know their way through flows with minimal
+        friction - they’ve learnt it from countless other products. But from the branding point of view I find more
+        often than not the product itself, while working smoothly, has somehow lost much of the character we got
+        familiar with prior to actually logging in.
+      </p>
+      <p>
+        I find much joy in finding parts of the brand that carry this character over to the product. There are a
+        lot of levers you can pull for that, be it motion, the roundness of the corners, not to mention the
+        illustrative elements, type, and copywriting, and so on. Knowing where to dial it down and when to go
+        bolder, establishing these rules and playing within and -out them is where I find the enjoyment of the
+        craft itself.
+      </p>
+    </section>
+
+    <section>
+      <h2>Marbles</h2>
+      <p>
+        There’s this system we have at home where our 7-year-old gets a marble for achievements that he should be
+        proud of. He gets to pick out the marble and adds it to his jar which makes his triumphs a little more
+        tangible.
+      </p>
+      <p>
+        I wanted to create a digital version of this, the marbles on my site are something I collect and cherish.
+        Each of them brings a unique experience to the table in terms of my background as a designer.
+      </p>
+      <p>
+        Made with Claude but I never outsource the creativity from AI, but rather the implementation or tedious and
+        repetitive steps. Otherwise, where’s the fun in all this? I’d lose my marbles.
+      </p>
+    </section>
+
+    <footer class="contact">
+      <a href="mailto:silvia.vaelk@gmail.com">silvia.vaelk@gmail.com</a>
+      <a href="https://instagram.com/silviavaelk" target="_blank" rel="noopener">Instagram ↗</a>
+    </footer>
+  </article>
 </Base>
 
 <style>
   .about {
-    max-width: 560px;
+    max-width: 640px;
+    padding-top: 24px;
+  }
+  section + section {
+    margin-top: 64px;
+  }
+  h2 {
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.15;
+    margin: 0 0 16px;
   }
   p {
-    margin: 0 0 4px;
+    margin: 0 0 14px;
+    max-width: 62ch;
   }
-  ul {
-    list-style: none;
-    padding: 0;
-    margin: 24px 0 0;
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 64px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .contact a {
+    text-decoration: none;
+  }
+  .contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
 </style>
