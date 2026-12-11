@@ -2,6 +2,9 @@
 title: "Gravity Sketch"
 order: 1
 summary: ""
+hoverNote:
+  - "2023–2026 Senior product designer"
+  - "2026–present Lead product designer"
 marble:
   show: true
   size: 1.39

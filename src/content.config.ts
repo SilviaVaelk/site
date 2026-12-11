@@ -48,6 +48,8 @@ const projects = defineCollection({
     summary: z.string().default(''),
     tags: z.array(z.string()).default([]),
     cover: z.string().optional(),
+    // Small lines shown on the home page while the marble is hovered
+    hoverNote: z.array(z.string()).default([]),
     // Other projects shown as cards on this page (folder names), e.g. for "Misc."
     children: z.array(z.string()).default([]),
     // How images are laid out on the project page

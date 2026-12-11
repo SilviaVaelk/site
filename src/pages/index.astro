@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { getProjects } from '../lib/projects';
 import { url } from '../lib/url';
 import WorkGrid from '../components/WorkGrid.astro';
+import environment from '../marbles/environment.json';
 
 // Every project with `marble.show: true` becomes a marble.
 const projects = await getProjects();
@@ -13,6 +14,7 @@ const items = projects
     title: p.data.title,
     href: url(`/work/${p.id}`),
     marble: p.data.marble,
+    note: p.data.hoverNote,
   }));
 ---
 
@@ -21,6 +23,8 @@ const items = projects
   <!-- The big project name is painted inside the 3D scene; this is for screen readers -->
   <div class="visually-hidden" aria-live="polite" data-title></div>
   <canvas id="marbles" aria-hidden="true"></canvas>
+  <!-- Small extra line under the big name, e.g. role and years -->
+  <p class="hover-note" aria-hidden="true" style={`color: ${environment.titleColor ?? '#ffffff'}`}></p>
 
   <!-- Small screens get the Work grid instead of the marbles (three.js isn't even downloaded) -->
   <section class="mobile-work">
@@ -40,6 +44,7 @@ const items = projects
   const items = JSON.parse(document.getElementById('marble-data')!.textContent!);
   const assetBase = JSON.parse(document.getElementById('marble-base')!.textContent!);
   const announce = document.querySelector<HTMLElement>('[data-title]')!;
+  const note = document.querySelector<HTMLElement>('.hover-note')!;
 
   // Keep in sync with the 700px breakpoint in the CSS below
   const wide = matchMedia('(min-width: 701px)');
@@ -55,12 +60,28 @@ const items = projects
       assetBase,
       onHover(item) {
         scene.setTitle(item ? item.title : null);
-        announce.textContent = item ? item.title : '';
+        const lines: string[] = item?.note ?? [];
+        if (lines.length) {
+          // "2023–2026 Senior product designer" → years · role, with a small dot between
+          note.replaceChildren(
+            ...lines.map((l) => {
+              const row = document.createElement('span');
+              row.className = 'note-row';
+              const [, years, role] = l.match(/^(\S+)\s+(.*)$/) ?? [, '', l];
+              row.append(Object.assign(document.createElement('span'), { textContent: years }));
+              row.append(Object.assign(document.createElement('i'), { className: 'dot', hidden: !years }));
+              row.append(Object.assign(document.createElement('span'), { textContent: role }));
+              return row;
+            }),
+          );
+        }
+        note.classList.toggle('show', lines.length > 0);
+        announce.textContent = item ? [item.title, ...lines].join('. ') : '';
       },
       onSelect(item) {
         window.location.href = item.href;
       },
-      insets: { top: 72, bottom: 24 },
+      insets: { top: 72, bottom: 80 },
     });
   }
   start();
@@ -75,6 +96,46 @@ const items = projects
     height: 100dvh;
     display: block;
     touch-action: none;
+  }
+  .hover-note {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    z-index: 2;
+    margin: 0;
+    /* years | dot | role, so the dots line up in a column */
+    display: grid;
+    grid-template-columns: auto auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .hover-note :global(.note-row) {
+    display: contents;
+  }
+  .hover-note :global(.note-row > span:first-child) {
+    justify-self: end;
+  }
+  .hover-note :global(.note-row > span:last-child) {
+    justify-self: start;
+  }
+  .hover-note :global(.dot) {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 4px currentColor;
+  }
+  .hover-note:global(.show) {
+    opacity: 1;
   }
   .mobile-work {
     display: none;

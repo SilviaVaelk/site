@@ -2,6 +2,8 @@
 title: "Toggl"
 order: 2
 summary: ""
+hoverNote:
+  - "2016–2023 Product designer"
 marble:
   show: true
   size: 0.94
